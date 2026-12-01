@@ -1,7 +1,7 @@
 .btn-brand {
-    background-color: var(--primary) !important;
-    border-color: var(--primary) !important;
-    color: var(--pgn-color-white) !important;
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--pgn-color-white);
     border-radius: 8px;
 
     &:hover {
@@ -185,7 +185,7 @@
   .main-content,
   .pgn__modal-layer {
     .btn:not(.btn-icon) {
-      border-radius: var(--pgn-size-btn-border-radius-base) !important;
+      border-radius: var(--pgn-size-btn-border-radius-base);
     }
 
     .btn-sm:not(.btn-icon) {
@@ -239,5 +239,163 @@
     .pgn__selectable_box {
       border-radius: var(--pgn-size-border-radius-base);
     }
+  }
+}
+
+/* ---------------------------------------------------------------- UI-111-authn: customizable select
+ *
+ * Chrome/Edge 135+: the open option list uses brand colours. Firefox/Safari keep the
+ * native OS picker (cannot be styled). The closed control keeps its existing border,
+ * radius, padding, height and font — only appearance opts into base-select.
+ */
+@supports (appearance: base-select) {
+  .tels-custom-authn select {
+    appearance: base-select;
+    font-style: normal;
+  }
+
+  .tels-custom-authn select::picker(select) {
+    appearance: base-select;
+    border: 1px solid var(--pgn-color-border, var(--pgn-color-light-400));
+    border-radius: .5rem;
+    background: var(--pgn-color-bg-base);
+    padding: .25rem;
+    box-shadow: var(--pgn-elevation-box-shadow-down-2);
+    max-height: 50vh;
+  }
+
+  .tels-custom-authn select option {
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    color: var(--pgn-color-text-base);
+    font-style: normal;
+  }
+
+  .tels-custom-authn select option:hover,
+  .tels-custom-authn select option:focus-visible {
+    background: var(--pgn-color-primary-100, var(--pgn-color-light-200));
+  }
+
+  .tels-custom-authn select option:checked {
+    background: var(--pgn-color-primary-base);
+    color: var(--pgn-color-btn-text-primary, var(--pgn-color-white));
+    font-weight: 600;
+  }
+
+  .tels-custom-authn select option::checkmark {
+    display: none;
+  }
+
+  /* Paragon/Bootstrap paint the chevron via background-image — hide the UA picker-icon. */
+  .tels-custom-authn select.form-control::picker-icon,
+  .tels-custom-authn select.custom-select::picker-icon,
+  .tels-custom-authn select.pgn__form-control::picker-icon {
+    display: none;
+  }
+
+  /* Selects without a background-image chevron keep one base-select icon, tinted. */
+  .tels-custom-authn select:not(.form-control):not(.custom-select):not(.pgn__form-control)::picker-icon {
+    color: var(--pgn-color-text-base);
+  }
+}
+
+/* ---------------------------------------------------------------- R1–R9 authn phone/tablet polish
+ *
+ * Reinforces TitanEd Custom* sheets (brand custom_authn stays in tels-brand).
+ * Match brand's html+body.tels-custom-authn specificity so phone rules win
+ * without editing the brand repo. Below 992px: one column; phones: 16px margins,
+ * labels above, full-width fields/primary CTA, 16px inputs, social buttons
+ * stacked gap .5rem, links start-aligned, no edge-touch / no min-width squeeze.
+ */
+html.tels-custom-authn body.tels-custom-authn {
+  .custom-logistration-container > .main-content,
+  .custom-forgot-password-container .main-content,
+  .custom-reset-password-container .main-content {
+    min-width: 0 !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    max-width: 100%;
+  }
+
+  @media (max-width: 991.98px) {
+    .login-form-wrapper,
+    .registration-form-wrapper {
+      flex-direction: column !important;
+    }
+
+    .social-buttons > .row,
+    .social-buttons .row {
+      display: flex !important;
+      flex-direction: column !important;
+      grid-template-columns: none !important;
+      gap: 0.5rem !important;
+      margin: 0 !important;
+    }
+
+    .social-buttons .btn-social {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+
+    .form-control,
+    .pgn__form-control,
+    input.form-control {
+      width: 100%;
+      font-size: 1rem !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    }
+
+    .login-btn,
+    .register-button,
+    .forgot-password--button,
+    .reset-password--button {
+      width: 100%;
+    }
+
+    .forgot-password-link,
+    .section-heading,
+    .signup-text,
+    .help-section,
+    .support-info {
+      text-align: start !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    }
+
+    // brand sheet makes .help-section a centred flex row; start-align it like the other footer lines
+    .help-section {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .custom-logistration-container,
+    .forgot-password-form-wrapper,
+    .reset-password-form-wrapper {
+      padding-inline: 1rem !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    }
+
+    // one 16px page gutter (R3): container already pads, so .main-content must not add a second 16px
+    .custom-logistration-container > .main-content {
+      padding-inline: 0 !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    }
+
+    .login-split-layout,
+    .login-centered-layout,
+    .forgot-password-form-container,
+    .reset-password-form-container {
+      margin-inline: 0;
+      padding-inline: 1rem !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    }
+  }
+}
+
+/* UI-63-authn: dark mode, phone/tablet card logo. The logo file has a white background, so on the dark card it
+ * showed as a hard white rectangle. Give it the same rounded white badge the desktop side panel uses
+ * (.tels-auth-panel__logo) so it reads as a deliberate logo chip. Light mode is unchanged. */
+html.tels-custom-authn[data-paragon-theme-variant="dark"] body.tels-custom-authn {
+  .login-centered-layout .titan-logo img,
+  .traditional-login-section .titan-logo img {
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
   }
 }

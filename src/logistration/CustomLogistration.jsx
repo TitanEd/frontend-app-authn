@@ -4,6 +4,7 @@ import { getConfig } from '@edx/frontend-platform';
 import { sendPageEvent, sendTrackEvent } from '@edx/frontend-platform/analytics';
 import { getAuthService, getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { injectIntl, useIntl } from '@edx/frontend-platform/i18n';
+import { logError } from '@edx/frontend-platform/logging';
 import {
   Button,
   Form,
@@ -12,17 +13,20 @@ import {
   Tabs,
 } from '@openedx/paragon';
 import PropTypes from 'prop-types';
+import { Helmet } from 'react-helmet';
 import Skeleton from 'react-loading-skeleton';
 import {
   Link, useLocation, useNavigate,
 } from 'react-router-dom';
 
+import AuthBrandPanel from '../common-components/AuthBrandPanel';
 import { FormGroup, PasswordField, RedirectLogistration } from '../common-components';
 import { useThirdPartyAuthContext } from '../common-components/components/ThirdPartyAuthContext';
 import { getThirdPartyAuthContext } from '../common-components/data/api';
 import messages from '../common-components/messages';
 import ThirdPartyAuth from '../common-components/ThirdPartyAuth';
 import ThirdPartyAuthAlert from '../common-components/ThirdPartyAuthAlert';
+import useCustomAuthnUi, { authTransition, themedLogoUrl } from '../common-components/useCustomAuthnUi';
 import {
   DEFAULT_STATE, LOGIN_PAGE, PENDING_STATE, REGISTER_PAGE, RESET_PAGE,
 } from '../data/constants';
@@ -33,23 +37,20 @@ import {
 import { LoginPage } from '../login';
 import AccountActivationMessage from '../login/AccountActivationMessage';
 import { useLoginContext } from '../login/components/LoginContext';
+import LoginFailureMessage from '../login/CustomLoginFailure';
 import { useLogin } from '../login/data/apiHook';
 import { INVALID_FORM, TPA_AUTHENTICATION_FAILURE } from '../login/data/constants';
-import LoginFailureMessage from '../login/CustomLoginFailure';
 import loginMessages from '../login/messages';
-import customMessages from './customMessages';
 import { RegistrationPage } from '../register';
 import ResetPasswordSuccess from '../reset-password/ResetPasswordSuccess';
-import { Helmet } from 'react-helmet';
-import useCustomAuthnUi, { authTransition, themedLogoUrl } from '../common-components/useCustomAuthnUi';
-import AuthBrandPanel from '../common-components/AuthBrandPanel';
+
+import customMessages from './customMessages';
 import './CustomLogistration.scss';
 
 const CustomLogistration = (props) => {
   useCustomAuthnUi();
   const {
     selectedPage,
-    tpaProviders,
     backedUpFormData,
     loginErrorCode,
     loginErrorContext,
@@ -120,12 +121,12 @@ const CustomLogistration = (props) => {
         const response = await getAuthenticatedHttpClient().get(
           `${getConfig().LMS_BASE_URL}/titaned/api/v1/mfe_context/`,
         );
-        
+
         if (response.status === 200 && response.data) {
           setEnablePublicSignup(response.data.enable_public_signup !== false);
         }
       } catch (error) {
-        console.error('Error fetching MFE context:', error);
+        logError(error);
         // Keep default value (true) if API fails
       }
     };

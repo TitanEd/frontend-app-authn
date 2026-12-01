@@ -120,8 +120,8 @@
 }
 
 .social-login-section {
-  text-align: center;
-  
+  text-align: start;
+
   .social-buttons {
     .tpa-skeleton {
       max-width: 20rem !important;
@@ -131,6 +131,7 @@
     .h4 {
       display: none;
     }
+
     // Style the existing social auth providers
     .btn-social {
       border: 2px solid var(--border-color);
@@ -140,28 +141,26 @@
       color: var(--primary);
       background: var(--bg-surface);
       transition: all 0.3s ease;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
       width: 100%;
       max-width: 20rem !important;
-      margin-left: auto;
-      margin-right: auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      
+
       &:hover {
         border-color: var(--primary);
         color: var(--primary);
         background: var(--bg-hover);
       }
-      
+
       .btn-tpa__font-container {
         background-color: transparent !important;
         color: var(--primary) !important;
         font-size: 16px !important;
         padding-top: 5px !important;
       }
-      
+
       .btn-tpa__image-icon {
         width: 24px;
         height: 24px;
@@ -377,9 +376,9 @@
 
 // Global styles for registration button (from RegistrationPage.jsx)
 .register-button {
-  width: 100% !important;
-  margin-bottom: 0rem !important;
-  margin-top: 0rem !important;
+  width: 100%;
+  margin-bottom: 0rem;
+  margin-top: 0rem;
 }
 
 .registration-page-with-social-login {
@@ -433,10 +432,10 @@
   }
 
   .signup-link {
-    padding: 0 !important;
-    padding-bottom: 0.4rem !important;
+    padding: 0;
+    padding-bottom: 0.4rem;
 
-    color: var(--primary) !important;
+    color: var(--primary);
     
     &:hover {
       color: var(--primary-hover) !important;
@@ -467,7 +466,7 @@
     }
 
     .forgot-password-link {
-      color: var(--primary) !important;
+      color: var(--primary);
       text-decoration: none;
       
       &:hover {
@@ -478,59 +477,81 @@
   }
 }
 
-// Responsive design
-@media (max-width: 992px) {
+// ---------------------------------------------------------------------------
+// R1–R9: below 992px the social + form two-panel stacks; phones keep 16px
+// margins, full-width fields/buttons, 16px inputs, social buttons stacked
+// with .5rem gaps, and left-aligned links (no edge-touching).
+@media (max-width: 991.98px) {
   .custom-logistration-container {
-    padding: 1rem;
+    padding: 1.5rem 1rem;
     max-width: 100%;
   }
-  
+
+  .custom-logistration-container > .main-content {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    padding-inline: 0;
+  }
+
   .login-split-layout {
     grid-template-columns: 1fr !important;
-    gap: 2rem;
-    padding: 2rem;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
     width: 100%;
     max-width: 100%;
-    
-    // Force single column layout on mobile for social login
+
     .logo-section,
     .main-heading {
       grid-column: 1 !important;
-      text-align: center;
+      text-align: start;
     }
-    
+
     .login-form-wrapper,
     .registration-form-wrapper {
       grid-column: 1 !important;
       display: flex !important;
       flex-direction: column !important;
-      gap: 2rem !important;
+      gap: 1.5rem !important;
       width: 100% !important;
       max-width: 100% !important;
-      
+
       .social-login-section {
         order: 1;
-        margin-top: 2rem;
         width: 100% !important;
         max-width: 100% !important;
-        
+
         .social-buttons {
           width: 100% !important;
           max-width: 100% !important;
-          
+
+          > .row,
+          .row {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.5rem !important;
+            margin: 0 !important;
+          }
+
+          .tpa-skeleton {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            width: 100% !important;
+          }
+
           .btn-social {
             max-width: 100% !important;
             width: 100% !important;
+            margin: 0 !important;
           }
         }
       }
-      
+
       .divider {
         order: 2;
-        margin-top: -2rem !important;
-        margin-bottom: -2rem !important;
         width: 100% !important;
         max-width: 100% !important;
+        margin: 0 !important;
 
         &::before {
           content: '';
@@ -546,10 +567,10 @@
         }
 
         .divider-text {
-          margin-top: 0rem !important;
+          margin-top: 0 !important;
         }
       }
-      
+
       .traditional-login-section {
         order: 3;
         width: 100% !important;
@@ -557,72 +578,67 @@
       }
     }
   }
+
+  .login-centered-layout {
+    padding: 1.5rem 1rem;
+    max-width: 100%;
+  }
+
+  .login-split-layout,
+  .login-centered-layout {
+    .form-control,
+    .pgn__form-control,
+    input.form-control {
+      width: 100%;
+      max-width: 100%;
+      font-size: 1rem; // ≥16px on phones (R5)
+    }
+
+    .pgn__form-group,
+    .login-btn,
+    .register-button,
+    .btn-brand {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .forgot-password-link,
+    .section-heading,
+    .signup-text,
+    .signup-link {
+      text-align: start;
+    }
+
+    .text-center {
+      text-align: start !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+      justify-content: flex-start;
+    }
+  }
 }
 
-@media (max-width: 768px) {
-  // `body` raises specificity so this beats the `.main-content` padding rule in
-  // sass/_style.scss, which is imported after this file (it was an @extend on sumac).
-  body .main-content {
-    padding: 0rem !important;
-  }
+@media (max-width: 575.98px) {
   .custom-logistration-container {
-    padding: 0.5rem;
-    max-width: 100%;
+    padding: 1rem; // R3 phone margin 16px
   }
-  
-  .login-split-layout {
-    padding: 1.5rem;
-    margin-top: 1rem;
-    width: 100%;
-    max-width: 100%;
-    
-    .logo-section {
-      .titan-logo {
-        text-align: center;
-        
-        img {
-          max-width: 8rem;
-        }
-      }
+
+  .login-split-layout,
+  .login-centered-layout {
+    padding: 1.25rem 1rem;
+    margin-top: 0;
+
+    .logo-section .titan-logo img {
+      max-width: 8rem;
     }
-    
+
     .main-heading {
-      font-size: 1.5rem !important;
-      text-align: left;
-      margin-top: 2rem !important;
+      font-size: 1.5rem;
+      text-align: start;
+      margin-top: 0;
     }
-    
-    .login-form-wrapper,
-    .registration-form-wrapper {
-      width: 100% !important;
-      max-width: 100% !important;
-      
-      .social-login-section {
-        margin-top: 1rem;
-        width: 100% !important;
-        max-width: 100% !important;
-        
-        .social-buttons {
-          margin-top: 2rem;
-          width: 100% !important;
-          max-width: 100% !important;
-          
-          .btn-social {
-            max-width: 100% !important;
-            width: 100% !important;
-          }
-        }
-      }
-      
-      .traditional-login-section {
-        width: 100% !important;
-        max-width: 100% !important;
-        
-        .section-heading {
-          font-size: 1.1rem !important;
-          text-align: center;
-        }
-      }
+
+    .section-heading {
+      font-size: 1.1rem;
+      text-align: start;
     }
   }
 }
@@ -645,12 +661,12 @@
 // Page frame: no empty tinted band above the card, compact vertical rhythm,
 // and the page fits the viewport (no needless scroll) on normal screens.
 .custom-logistration-container {
-  padding-top: var(--pgn-spacing-spacer-3) !important;
-  padding-bottom: var(--pgn-spacing-spacer-3) !important;
+  padding-top: var(--pgn-spacing-spacer-3);
+  padding-bottom: var(--pgn-spacing-spacer-3);
 
   > .main-content {
-    padding-top: 0 !important;
-    background-color: transparent !important;
+    padding-top: 0;
+    background-color: transparent;
   }
 }
 
@@ -671,13 +687,13 @@
 }
 
 .login-centered-layout {
-  min-height: 0 !important;
-  margin-top: 0 !important;
-  padding: var(--pgn-spacing-spacer-4) var(--pgn-spacing-spacer-5) !important;
+  min-height: 0;
+  margin-top: 0;
+  padding: var(--pgn-spacing-spacer-4) var(--pgn-spacing-spacer-5);
 }
 
 // Logo keeps its own row: the old -4rem pull relied on the 3rem grid gap.
 .login-split-layout .logo-section .titan-logo,
 .login-centered-layout .logo-section .titan-logo {
-  margin-bottom: 0 !important;
+  margin-bottom: 0;
 }
