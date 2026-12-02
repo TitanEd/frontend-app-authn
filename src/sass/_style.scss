@@ -42,10 +42,23 @@ $elevation-level-2-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
 .main-content {
   padding-top: calc(var(--pgn-spacing-spacer-base) * 1.5) !important;
   min-width: 464px !important;
+
+  // R1–R9: never force a desktop min-width on phones/tablet (was sideways scroll).
+  @media (max-width: 991.98px) {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 .welcome-page-content {
   min-width: 464px !important;
+
+  @media (max-width: 991.98px) {
+    min-width: 0 !important;
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 .stateful-button-width {
@@ -423,14 +436,18 @@ select.form-control {
 @media (max-width: 464px) {
   .btn-social {
     min-width: 100%;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     margin-right: 0 !important;
   }
 
+  // R2/R3: use 16px page padding — never 100vw (that forced sideways scroll).
   .welcome-page-content,
   .main-content {
-    min-width: 100vw !important;
-    padding: 1.5rem !important;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
   }
 
   #password-requirement-top {
@@ -438,6 +455,43 @@ select.form-control {
     .tooltip-inner {
       max-width: inherit;
       min-width: unset !important;
+    }
+  }
+}
+
+// Welcome (/welcome progressive profiling): phone form rules (R1/R5/R6/R7).
+@media (max-width: 575.98px) {
+  .pp-page-content,
+  .welcome-page-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    padding-inline: 1rem !important;
+    box-sizing: border-box;
+
+    .form-control,
+    .pgn__form-control,
+    input.form-control {
+      width: 100% !important;
+      font-size: 1rem !important;
+    }
+
+    .pgn__form-label,
+    .form-label {
+      display: block;
+      text-align: start;
+    }
+
+    .d-flex.mt-4.mb-3 {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+
+      .pp-page__button-width,
+      .btn {
+        width: 100%;
+        min-width: 0;
+      }
     }
   }
 }
